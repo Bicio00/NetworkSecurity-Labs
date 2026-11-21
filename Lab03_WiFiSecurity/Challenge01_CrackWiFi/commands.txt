@@ -32,6 +32,9 @@ Tools: Wireshark, Hashcat 7.1.2
    Attack mode: Mask attack
    Password format: Acme followed by six digits
    GPU: Intel Iris Xe Graphics
+   Mask: Acme?d?d?d?d?d?d
+   Possible combinations: 1,000,000
+   Hashcat speed: approximately 54,046 H/s
 
 6. Display recovered passwords:
    hashcat.exe -m 22000 Acme-WiFi.hc22000 --show
