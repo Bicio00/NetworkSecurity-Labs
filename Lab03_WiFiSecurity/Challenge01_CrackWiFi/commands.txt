@@ -1,1 +1,31 @@
+Challenge 01 - Crack the office Wi-Fi
+Tools: Wireshark, Hashcat 7.1.2
 
+1. Identify the Wi-Fi network:
+   wlan.ssid == "Acme-WiFi"
+
+2. Identify the WPA2 handshake:
+   eapol && wlan.bssid == 00:1a:1e:7c:55:74
+
+3. Convert PCAP to HC22000:
+   https://hashcat.net/cap2hashcat/
+
+4. Filter the target network:
+   findstr /i "001a1e7c5574" "6beec51ad9c464ac9889994cb7c1015b.hc22000" > "Acme-WiFi.hc22000"
+
+5. Run Hashcat:
+   hashcat.exe -m 22000 -a 3 Acme-WiFi.hc22000 "Acme?d?d?d?d?d?d"
+
+6. Display recovered passwords:
+   hashcat.exe -m 22000 Acme-WiFi.hc22000 --show
+
+7. Decrypt WPA2 traffic in Wireshark:
+   Preferences > Protocols > IEEE 802.11
+   Enable decryption
+   Key type: wpa-pwd
+   Key: PASSWORD:Acme-WiFi
+
+8. Analyze HTTP traffic:
+   http.request
+
+9. Follow the TCP stream containing the POST request.
