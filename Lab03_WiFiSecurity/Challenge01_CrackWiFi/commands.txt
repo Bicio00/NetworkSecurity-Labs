@@ -7,25 +7,68 @@ Tools: Wireshark, Hashcat 7.1.2
 2. Identify the WPA2 handshake:
    eapol && wlan.bssid == 00:1a:1e:7c:55:74
 
+   BSSID: 00:1a:1e:7c:55:74
+   Complete 4-way handshakes:
+   - Packets 306-309
+   - Packets 1374-1377
+
 3. Convert PCAP to HC22000:
    https://hashcat.net/cap2hashcat/
+
+   Input file: capture-6 (1).pcap
+   Output file: 6beec51ad9c464ac9889994cb7c1015b.hc22000
 
 4. Filter the target network:
    findstr /i "001a1e7c5574" "6beec51ad9c464ac9889994cb7c1015b.hc22000" > "Acme-WiFi.hc22000"
 
+   Verify the extracted records:
+   find /c "WPA*" "Acme-WiFi.hc22000"
+
+   Result: 3 records.
+
 5. Run Hashcat:
    hashcat.exe -m 22000 -a 3 Acme-WiFi.hc22000 "Acme?d?d?d?d?d?d"
 
+   Attack mode: Mask attack
+   Password format: Acme followed by six digits
+   GPU: Intel Iris Xe Graphics
+
 6. Display recovered passwords:
    hashcat.exe -m 22000 Acme-WiFi.hc22000 --show
+
+   Hashcat status: Cracked
+   Recovered: 3/3 (100%)
+
+   Recovered passwords:
+   - Acme026512
+   - Acme026512
+   - Acme272886
+
+   Selected password: Acme026512
+   This password was confirmed by the two complete handshakes.
 
 7. Decrypt WPA2 traffic in Wireshark:
    Preferences > Protocols > IEEE 802.11
    Enable decryption
    Key type: wpa-pwd
-   Key: PASSWORD:Acme-WiFi
+   Key: Acme026512:Acme-WiFi
 
 8. Analyze HTTP traffic:
    http.request
 
+   Interesting packet: 1573
+   Method: POST
+   Path: /api/notes
+   Source: 192.168.10.47
+   Destination: 10.0.0.80
+
 9. Follow the TCP stream containing the POST request.
+
+   Host: intranet.acme.test
+   Content-Type: text/plain
+
+   Recovered flag:
+   netsec{2cc2707f3cb2797fe7a3bbac415de75a}
+
+10. Final result:
+    Challenge successfully completed using Hashcat and Wireshark.
