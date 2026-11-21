@@ -48,7 +48,10 @@ Tools: Wireshark, Hashcat 7.1.2
    - Acme272886
 
    Selected password: Acme026512
-   This password was confirmed by the two complete handshakes.
+   The password Acme026512 was selected because it was recovered
+   from two complete 4-way handshakes. The other password,
+   Acme272886, was obtained from an incomplete EAPOL exchange
+   and was not used for traffic decryption.
 
 7. Decrypt WPA2 traffic in Wireshark:
    Preferences > Protocols > IEEE 802.11
