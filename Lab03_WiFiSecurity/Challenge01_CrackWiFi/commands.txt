@@ -70,9 +70,6 @@ Tools: Wireshark, Hashcat 7.1.2
 
 9. Follow the TCP stream containing the POST request.
 
-   Host: intranet.acme.test
-   Content-Type: text/plain
-
    Recovered flag:
    netsec{2cc2707f3cb2797fe7a3bbac415de75a}
 
