@@ -10,4 +10,4 @@ Network Security - University of Cagliari
 ## Tools
 
 - Wireshark
-- Hashcat 7.1.2
+- Hashcat 7.1.2 , version 8.0.0 didn't work on my computer :(
