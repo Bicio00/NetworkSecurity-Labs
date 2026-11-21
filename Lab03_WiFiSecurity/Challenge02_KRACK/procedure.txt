@@ -88,8 +88,9 @@ CCMP nonce reuse caused by WPA2 key reinstallation.
    removes the CCMP headers and MIC, and uses the known
    expense form to recover the keystream.
 
-   The first 48 bytes of the decrypted data correspond
-   to the LLC/SNAP, IPv4 and TCP headers.
+   The first 48 bytes of each ciphertext correspond
+   to the encrypted LLC/SNAP, IPv4 and TCP headers.
+   These bytes are skipped before applying XOR.
 
    Keystream = Ciphertext290 XOR KnownPlaintext
 
