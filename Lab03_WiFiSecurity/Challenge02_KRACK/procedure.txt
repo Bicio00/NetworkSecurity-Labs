@@ -84,4 +84,37 @@ CCMP nonce reuse caused by WPA2 key reinstallation.
    Run the script:
    python xor_analysis.py
 
-   The script extracts packets 290
+   The script extracts packets 290 and 479 from the PCAP,
+   removes the CCMP headers and MIC, and uses the known
+   expense form to recover the keystream.
+
+   The first 48 bytes of the decrypted data correspond
+   to the LLC/SNAP, IPv4 and TCP headers.
+
+   Keystream = Ciphertext290 XOR KnownPlaintext
+
+   Plaintext479 = Ciphertext479 XOR Keystream
+
+   The recovered plaintext confirms that the selected
+   packets reused the same keystream.
+
+8. Recovered HTTP request:
+   POST /login HTTP/1.1
+   Host: intranet.acme.test
+   Content-Type: application/x-www-form-urlencoded
+   Content-Length: 62
+
+   user=m.rossi&password=netsec{a2db2508e3c48b11bf6e79a8b3c741f2}
+
+9. Recovered flag:
+   netsec{a2db2508e3c48b11bf6e79a8b3c741f2}
+
+10. Final result:
+    Challenge successfully completed using Wireshark
+    and Python.
+
+    The employee's intranet password was recovered
+    by exploiting CCMP nonce reuse through XOR.
+
+    The flag was submitted and accepted by the
+    course platform.
