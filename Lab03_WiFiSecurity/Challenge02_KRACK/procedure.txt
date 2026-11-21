@@ -1,1 +1,6 @@
+Challenge 02 - Key Reinstallation (KRACK)
+Tools: Wireshark, Python 3
 
+Objective:
+Recover the employee's intranet password by exploiting
+CCMP nonce reuse caused by WPA2 key reinstallation.
