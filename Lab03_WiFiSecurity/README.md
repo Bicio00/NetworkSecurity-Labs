@@ -11,3 +11,7 @@
 - Hashcat 7.1.2 , version 8.0.0 didn't work on my computer :(
 - Python
 - PyCharm
+
+## Notes
+
+- Challenge 02: place the original `capture-6.pcap` and `expense-form.txt` files in the `Challenge02_KRACK` directory and run the script from that directory.
