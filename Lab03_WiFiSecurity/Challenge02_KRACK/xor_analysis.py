@@ -2,7 +2,7 @@ from pathlib import Path
 import struct
 import re
 
-pcap = Path("capture-6 (2).pcap").read_bytes()
+pcap = Path("capture-6.pcap").read_bytes()
 form = Path("expense-form.txt").read_bytes()
 
 
