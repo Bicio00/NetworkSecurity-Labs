@@ -2,7 +2,7 @@ import subprocess
 from pathlib import Path
 
 tshark = r"C:\Program Files\Wireshark\tshark.exe"
-pcap = Path(__file__).with_name("capture-6 (5).pcap")
+pcap = Path(__file__).with_name("capture-6.pcap")
 
 filtro = (
     "btle.access_address == 0xe8d59fc2 "
