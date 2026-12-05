@@ -1,7 +1,5 @@
 # Lab 01 - Network Architectures
 
-Network Security - University of Cagliari
-
 ## Challenges
 
 - Challenge 01: TCP Line-Based Server
