@@ -75,7 +75,7 @@ CCMP nonce reuse caused by WPA2 key reinstallation.
    Script: xor_analysis.py
 
    Required files:
-   - capture-6 (2).pcap
+   - capture-6.pcap
    - expense-form.txt
 
    Both files must be placed in the same directory
