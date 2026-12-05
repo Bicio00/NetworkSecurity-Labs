@@ -13,4 +13,4 @@ Academic Year 2026/2027
 
 ## Notes
 
-Not all laboratory activities require custom code, like Lab 02 and the first challenge of Lab 03
+Not all laboratory activities required custom code, such as Lab 02 and the first challenge of Lab 03.
