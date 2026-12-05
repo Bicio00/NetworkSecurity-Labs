@@ -15,7 +15,7 @@ Tools: Wireshark, Hashcat 7.1.2
 3. Convert PCAP to HC22000:
    https://hashcat.net/cap2hashcat/
 
-   Input file: capture-6 (1).pcap
+   Input file: capture-6.pcap
    Output file: 6beec51ad9c464ac9889994cb7c1015b.hc22000
 
 4. Filter the target network:
