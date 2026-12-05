@@ -11,7 +11,6 @@
 ## Tools
 
 - Python
+- PyCharm
 - WireGuard
 - Tor Expert Bundle
-- cryptography
-- aioquic
